@@ -7,7 +7,8 @@
 <meta name="description" content="カラーテーマの保管庫。クリックでコピー、CSS/JSON書き出し無料。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Zen+Old+Mincho:wght@700;900&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #FAF8F4; --surface: #FFFFFF; --ink: #23201C; --ink-sub: #8A8175;
@@ -27,7 +28,7 @@
   /* ---------- header ---------- */
   header { position: sticky; top: 0; z-index: 5; backdrop-filter: blur(14px); background: color-mix(in srgb, var(--bg) 82%, transparent); border-bottom: 1px solid var(--line); }
   .bar { max-width: 1120px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-  .logo { font-family: "Space Grotesk", "IBM Plex Sans JP", sans-serif; font-weight: 700; font-size: 19px; letter-spacing: .04em; display: flex; align-items: center; gap: 10px; cursor: pointer; }
+  .logo { font-family: "Clash Display", "Space Grotesk", "Zen Old Mincho", "IBM Plex Sans JP", sans-serif; font-weight: 700; font-size: 19px; letter-spacing: .04em; display: flex; align-items: center; gap: 10px; cursor: pointer; }
   .logo .dot { width: 22px; height: 22px; border-radius: 7px; background: conic-gradient(from 40deg, #C0786B, #D9BC7A, #9CAF88, #7C99B4, #A98CA6, #C0786B); box-shadow: 0 3px 10px var(--chip-shadow); }
   .bar .tools { display: flex; align-items: center; gap: 10px; }
   .seg { display: flex; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
@@ -38,7 +39,7 @@
 
   /* ---------- hero ---------- */
   .hero { max-width: 1120px; margin: 0 auto; padding: 56px 24px 10px; }
-  .hero h1 { font-family: "Space Grotesk", "IBM Plex Sans JP", sans-serif; font-size: clamp(34px, 6vw, 58px); line-height: 1.12; font-weight: 800; letter-spacing: .01em; }
+  .hero h1 { font-family: "Clash Display", "Space Grotesk", "Zen Old Mincho", "IBM Plex Sans JP", sans-serif; letter-spacing: .005em; font-size: clamp(34px, 6vw, 58px); line-height: 1.12; font-weight: 800; letter-spacing: .01em; }
   .hero h1 .grad { background: linear-gradient(92deg, #C0786B, #D29A6B 22%, #B7A24E 40%, #7E9B6E 58%, #5E87A6 78%, #A98CA6); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .hero p { margin-top: 14px; color: var(--ink-sub); font-size: 15.5px; max-width: 640px; line-height: 1.7; }
 
@@ -51,7 +52,7 @@
   .palette-card .strip span { flex: 1 1 0; transition: flex .35s cubic-bezier(.6, 0, .2, 1); position: relative; }
   .palette-card:hover .strip span:hover { flex: 2.4 1 0; }
   .palette-card .meta { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; gap: 12px; flex-wrap: wrap; }
-  .palette-card .meta .name { font-size: 17.5px; font-weight: 700; }
+  .palette-card .meta .name { font-family: "Clash Display", "Zen Old Mincho", "Hiragino Mincho ProN", serif; font-size: 18.5px; font-weight: 700; letter-spacing: .03em; }
   .palette-card .meta .date { color: var(--ink-sub); font-size: 12px; font-family: "IBM Plex Mono", monospace; margin-top: 2px; }
   .palette-card .meta .sub { color: var(--ink-sub); font-size: 13px; margin-top: 3px; }
   .badge { font-size: 11.5px; font-weight: 700; letter-spacing: .08em; color: var(--ink-sub); border: 1px solid var(--line); padding: 5px 10px; border-radius: 999px; white-space: nowrap; }
@@ -61,7 +62,7 @@
   .view-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
   .back { background: none; border: none; color: var(--ink-sub); font-size: 15px; cursor: pointer; padding: 6px 0; font-weight: 600; }
   .back:hover { color: var(--ink); }
-  #view h2 { font-family: "Space Grotesk", "IBM Plex Sans JP", sans-serif; font-size: clamp(24px, 4vw, 34px); font-weight: 700; margin-top: 4px; }
+  #view h2 { font-family: "Clash Display", "Zen Old Mincho", "Hiragino Mincho ProN", serif; font-size: clamp(24px, 4vw, 34px); font-weight: 700; margin-top: 4px; }
   #view .note { color: var(--ink-sub); font-size: 13.5px; margin-top: 6px; }
   .exports { display: flex; gap: 8px; flex-wrap: wrap; }
   .exp-btn { border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-size: 13px; font-weight: 700; padding: 9px 14px; border-radius: 999px; cursor: pointer; transition: all .15s ease; }
@@ -79,7 +80,7 @@
 
   /* ---------- toast ---------- */
   #toast { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; z-index: 50; cursor: pointer; }
-  #toast .msg { font-family: "Space Grotesk", "IBM Plex Sans JP", sans-serif; font-size: clamp(38px, 9vw, 84px); font-weight: 700; letter-spacing: .1em; text-align: center; animation: pop .28s cubic-bezier(.2, 1.6, .4, 1); }
+  #toast .msg { font-family: "Clash Display", "Space Grotesk", "Zen Old Mincho", "IBM Plex Sans JP", sans-serif; font-size: clamp(38px, 9vw, 84px); font-weight: 700; letter-spacing: .1em; text-align: center; animation: pop .28s cubic-bezier(.2, 1.6, .4, 1); }
   #toast .sub { font-family: "IBM Plex Mono", monospace; text-align: center; font-size: clamp(15px, 3vw, 20px); margin-top: 8px; font-weight: 600; opacity: .85; font-variant-numeric: tabular-nums; }
   @keyframes pop { from { transform: scale(.82); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 
@@ -91,11 +92,11 @@
   .chip.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
   .chip .n { opacity: .6; font-family: "IBM Plex Mono", monospace; font-size: 11.5px; margin-left: 5px; }
   .group-head { display: flex; align-items: baseline; gap: 12px; margin: 34px 0 2px; }
-  .group-head .gm { font-family: "Space Grotesk", "IBM Plex Sans JP", sans-serif; font-size: 21px; font-weight: 700; letter-spacing: .05em; }
+  .group-head .gm { font-family: "Clash Display", "Zen Old Mincho", "Hiragino Mincho ProN", serif; font-size: 21px; font-weight: 700; letter-spacing: .05em; }
   .group-head .gc { color: var(--ink-sub); font-size: 12.5px; font-family: "IBM Plex Mono", monospace; }
   .group-head .gline { flex: 1; height: 1px; background: var(--line); align-self: center; }
   .hero .stats { margin-top: 20px; display: flex; gap: 22px; flex-wrap: wrap; }
-  .hero .stats .st .num { font-family: "Space Grotesk", sans-serif; font-size: 26px; font-weight: 700; }
+  .hero .stats .st .num { font-family: "Clash Display", "Space Grotesk", sans-serif; font-size: 26px; font-weight: 700; }
   .hero .stats .st .lbl { color: var(--ink-sub); font-size: 11.5px; letter-spacing: .12em; font-weight: 700; }
   .empty { color: var(--ink-sub); padding: 34px 0; font-size: 14.5px; }
 
