@@ -44,16 +44,37 @@ window.PALETTES = [
     ]
   },
   {
-    id: "muted-nordic",
-    name: "ミューテッド・ノルディック",
+    id: "muted-nordic-light",
+    name: "ミューテッド・ノルディック（ライト）",
     created: "2026-11-12",
     kind: "theme",
-    note: "D案。彩度を抑えた北欧風のくすみカラー、8色。日記のカバーとダッシュボードの基調。",
+    note: "D案（8色）を資産管理ダッシュボードで実装した際のライト版トークン。日記カバーの基調。",
     colors: [
       { name: "背景 ミストグレー", hex: "#F2F3F2" }, { name: "カード面 白", hex: "#FCFCF9" },
-      { name: "文字 スレート", hex: "#353B3D" }, { name: "ブルーグレー", hex: "#7E93A4" },
-      { name: "セージグレー", hex: "#9AA88F" }, { name: "トープグレー", hex: "#A89B8C" },
-      { name: "モーヴグレー", hex: "#A79CA6" }, { name: "サンドグレー", hex: "#CFC8BA" }
+      { name: "代替面", hex: "#EFF1EE" }, { name: "文字 スレート", hex: "#353B3D" },
+      { name: "補助文字", hex: "#7C8587" }, { name: "境界", hex: "#DDE0DC" },
+      { name: "細線", hex: "#E7EAE5" }, { name: "トラック", hex: "#E3E6DF" },
+      { name: "アクセント", hex: "#5F7D94" }, { name: "アクセント淡背景", hex: "#DFE6EB" },
+      { name: "ブルーグレー", hex: "#7E93A4" }, { name: "セージグレー", hex: "#9AA88F" },
+      { name: "プラス セージ", hex: "#66785A" }, { name: "トープグレー", hex: "#A89B8C" },
+      { name: "モーヴグレー", hex: "#A79CA6" }, { name: "サンドグレー", hex: "#CFC8BA" },
+      { name: "マイナス くすみブリック", hex: "#9E5F52" }
+    ]
+  },
+  {
+    id: "muted-nordic-dark",
+    name: "ミューテッド・ノルディック（ダーク）",
+    created: "2026-11-12",
+    kind: "theme",
+    note: "資産管理ダッシュボード実装のダーク版トークン。ライト版と対で使う。",
+    colors: [
+      { name: "背景 チャコールグレー", hex: "#23282A" }, { name: "カード面", hex: "#2B3134" },
+      { name: "代替面", hex: "#333A3E" }, { name: "文字 クールホワイト", hex: "#D8DCDA" },
+      { name: "補助文字", hex: "#98A3A6" }, { name: "境界", hex: "#454E52" },
+      { name: "アクセント", hex: "#8CA3B5" }, { name: "アクセント淡背景", hex: "#37434C" },
+      { name: "アクセント明", hex: "#A9BCC9" }, { name: "プラス", hex: "#A9BFA0" },
+      { name: "ストーン", hex: "#7C8587" }, { name: "マイナス", hex: "#C08A7D" },
+      { name: "インク", hex: "#171B1D" }
     ]
   },
   {
