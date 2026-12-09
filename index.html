@@ -3,8 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Color Themes — 4つのカラーテーマ集</title>
+<title>Color Themes — カラーテーマ集</title>
 <meta name="description" content="ミューテッド・ノルディックとBase16、4つのカラーテーマ集。クリックでコピー、CSS/JSON書き出し無料。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #FAF8F4; --surface: #FFFFFF; --ink: #23201C; --ink-sub: #8A8175;
@@ -18,13 +21,13 @@
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body { font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", -apple-system, sans-serif; background: var(--bg); color: var(--ink); transition: background .35s ease, color .35s ease; }
+  body { font-family: "IBM Plex Sans JP", "Hiragino Kaku Gothic ProN", "Hiragino Sans", sans-serif; background: var(--bg); color: var(--ink); transition: background .35s ease, color .35s ease; }
   a { color: inherit; }
 
   /* ---------- header ---------- */
   header { position: sticky; top: 0; z-index: 5; backdrop-filter: blur(14px); background: color-mix(in srgb, var(--bg) 82%, transparent); border-bottom: 1px solid var(--line); }
   .bar { max-width: 1120px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-  .logo { font-weight: 800; font-size: 19px; letter-spacing: .04em; display: flex; align-items: center; gap: 10px; cursor: pointer; }
+  .logo { font-family: "Space Grotesk", "IBM Plex Sans JP", sans-serif; font-weight: 700; font-size: 19px; letter-spacing: .04em; display: flex; align-items: center; gap: 10px; cursor: pointer; }
   .logo .dot { width: 22px; height: 22px; border-radius: 7px; background: conic-gradient(from 40deg, #C0786B, #D9BC7A, #9CAF88, #7C99B4, #A98CA6, #C0786B); box-shadow: 0 3px 10px var(--chip-shadow); }
   .bar .tools { display: flex; align-items: center; gap: 10px; }
   .seg { display: flex; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
@@ -35,7 +38,7 @@
 
   /* ---------- hero ---------- */
   .hero { max-width: 1120px; margin: 0 auto; padding: 56px 24px 10px; }
-  .hero h1 { font-size: clamp(34px, 6vw, 58px); line-height: 1.12; font-weight: 800; letter-spacing: .01em; }
+  .hero h1 { font-family: "Space Grotesk", "IBM Plex Sans JP", sans-serif; font-size: clamp(34px, 6vw, 58px); line-height: 1.12; font-weight: 800; letter-spacing: .01em; }
   .hero h1 .grad { background: linear-gradient(92deg, #C0786B, #D29A6B 22%, #B7A24E 40%, #7E9B6E 58%, #5E87A6 78%, #A98CA6); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .hero p { margin-top: 14px; color: var(--ink-sub); font-size: 15.5px; max-width: 640px; line-height: 1.7; }
 
@@ -49,6 +52,7 @@
   .palette-card:hover .strip span:hover { flex: 2.4 1 0; }
   .palette-card .meta { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; gap: 12px; flex-wrap: wrap; }
   .palette-card .meta .name { font-size: 17.5px; font-weight: 700; }
+  .palette-card .meta .date { color: var(--ink-sub); font-size: 12px; font-family: "IBM Plex Mono", monospace; margin-top: 2px; }
   .palette-card .meta .sub { color: var(--ink-sub); font-size: 13px; margin-top: 3px; }
   .badge { font-size: 11.5px; font-weight: 700; letter-spacing: .08em; color: var(--ink-sub); border: 1px solid var(--line); padding: 5px 10px; border-radius: 999px; white-space: nowrap; }
 
@@ -57,7 +61,7 @@
   .view-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
   .back { background: none; border: none; color: var(--ink-sub); font-size: 15px; cursor: pointer; padding: 6px 0; font-weight: 600; }
   .back:hover { color: var(--ink); }
-  #view h2 { font-size: clamp(24px, 4vw, 34px); font-weight: 800; margin-top: 4px; }
+  #view h2 { font-family: "Space Grotesk", "IBM Plex Sans JP", sans-serif; font-size: clamp(24px, 4vw, 34px); font-weight: 700; margin-top: 4px; }
   #view .note { color: var(--ink-sub); font-size: 13.5px; margin-top: 6px; }
   .exports { display: flex; gap: 8px; flex-wrap: wrap; }
   .exp-btn { border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-size: 13px; font-weight: 700; padding: 9px 14px; border-radius: 999px; cursor: pointer; transition: all .15s ease; }
@@ -69,14 +73,14 @@
   .cell:active { transform: scale(.985); }
   .cell .role { font-size: 11px; font-weight: 700; letter-spacing: .14em; opacity: .68; text-transform: uppercase; }
   .cell .cname { font-size: 15.5px; font-weight: 700; margin-top: 2px; }
-  .cell .cval { font-size: 13px; opacity: .8; font-variant-numeric: tabular-nums; margin-top: 1px; }
+  .cell .cval { font-family: "IBM Plex Mono", monospace; font-size: 13px; opacity: .8; font-variant-numeric: tabular-nums; margin-top: 1px; }
   .cell .copyhint { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-weight: 800; letter-spacing: .3em; font-size: 14px; opacity: 0; transition: opacity .15s ease; background: rgba(127,127,127,.10); }
   .cell:hover .copyhint { opacity: 1; }
 
   /* ---------- toast ---------- */
   #toast { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; z-index: 50; cursor: pointer; }
-  #toast .msg { font-size: clamp(38px, 9vw, 84px); font-weight: 800; letter-spacing: .1em; text-align: center; animation: pop .28s cubic-bezier(.2, 1.6, .4, 1); }
-  #toast .sub { text-align: center; font-size: clamp(15px, 3vw, 20px); margin-top: 8px; font-weight: 600; opacity: .85; font-variant-numeric: tabular-nums; }
+  #toast .msg { font-family: "Space Grotesk", "IBM Plex Sans JP", sans-serif; font-size: clamp(38px, 9vw, 84px); font-weight: 700; letter-spacing: .1em; text-align: center; animation: pop .28s cubic-bezier(.2, 1.6, .4, 1); }
+  #toast .sub { font-family: "IBM Plex Mono", monospace; text-align: center; font-size: clamp(15px, 3vw, 20px); margin-top: 8px; font-weight: 600; opacity: .85; font-variant-numeric: tabular-nums; }
   @keyframes pop { from { transform: scale(.82); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 
   footer { border-top: 1px solid var(--line); }
@@ -100,7 +104,7 @@
 
 <div class="hero" id="hero">
   <h1>色は、<span class="grad">16色</span>で持つ。<br>テーマまるごと、ここに。</h1>
-  <p>ミューテッド・ノルディックとBase16 — 4つのカラーテーマ集。クリックでコピー、CSS・JSONへの書き出しも全部無料。色数は妥協しない。</p>
+  <p>ミューテッド・ノルディック、Base16、アセット・モノクロ — 6つのカラーテーマ集。クリックでコピー、CSS・JSONへの書き出しも全部無料。色数は妥協しない。</p>
 </div>
 
 <main>
@@ -141,24 +145,34 @@ const ROLES = {
 };
 const PALETTES = [
   {
-    id: "muted-nordic-light", name: "ミューテッド・ノルディック（ライト）",
+    id: "muted-nordic-light", created: "2026-12-09", name: "ミューテッド・ノルディック（ライト）",
     note: "彩度を抑えた北欧風のくすみカラー。セージグリーン、ダスティブルー、グレージュ、ソフトテラコッタ、ウォームグレー。Base16構造の16色。",
     colors: [["base00","#F4F1EC"],["base01","#EAE5DC"],["base02","#DDD5C8"],["base03","#B4AA9C"],["base04","#8A8175"],["base05","#4A443C"],["base06","#38332C"],["base07","#26221C"],["base08","#C0786B"],["base09","#D29A6B"],["base0A","#D9BC7A"],["base0B","#9CAF88"],["base0C","#7FA8A0"],["base0D","#7C99B4"],["base0E","#A98CA6"],["base0F","#B08D6E"]]
   },
   {
-    id: "muted-nordic-dark", name: "ミューテッド・ノルディック（ダーク）",
+    id: "muted-nordic-dark", created: "2026-12-09", name: "ミューテッド・ノルディック（ダーク）",
     note: "彩度を抑えた北欧風のくすみカラー（ダーク）。ウォームチャコールを基調に、くすんだアクセントを配した16色。",
     colors: [["base00","#232120"],["base01","#2C2A28"],["base02","#3A3735"],["base03","#6B655E"],["base04","#9C958C"],["base05","#D8D2C8"],["base06","#E8E3DA"],["base07","#F5F1EA"],["base08","#C9836F"],["base09","#D2A173"],["base0A","#D9C184"],["base0B","#A3B892"],["base0C","#84ABA2"],["base0D","#87A3BC"],["base0E","#B094AE"],["base0F","#BFA07E"]]
   },
   {
-    id: "base16-light", name: "Base16（ライト）",
+    id: "base16-light", created: "2026-12-09", name: "Base16（ライト）",
     note: "Base16 Default Light — Scheme by Chris Kempson.",
     colors: [["base00","#F8F8F8"],["base01","#E8E8E8"],["base02","#D8D8D8"],["base03","#B8B8B8"],["base04","#585858"],["base05","#383838"],["base06","#282828"],["base07","#181818"],["base08","#AB4642"],["base09","#DC9656"],["base0A","#F7CA88"],["base0B","#A1B56C"],["base0C","#86C1B9"],["base0D","#7CAFC2"],["base0E","#BA8BAF"],["base0F","#A16946"]]
   },
   {
-    id: "base16-dark", name: "Base16（ダーク）",
+    id: "base16-dark", created: "2026-12-09", name: "Base16（ダーク）",
     note: "Base16 Default Dark — Scheme by Chris Kempson.",
     colors: [["base00","#181818"],["base01","#282828"],["base02","#383838"],["base03","#585858"],["base04","#B8B8B8"],["base05","#D8D8D8"],["base06","#E8E8E8"],["base07","#F8F8F8"],["base08","#AB4642"],["base09","#DC9656"],["base0A","#F7CA88"],["base0B","#A1B56C"],["base0C","#86C1B9"],["base0D","#7CAFC2"],["base0E","#BA8BAF"],["base0F","#A16946"]]
+  },
+  {
+    id: "asset-mono-light", created: "2026-11-12", name: "アセット・モノクロ（ライト）",
+    note: "資産管理アプリ用（2026-11-12）。黒・白・グレーを基調に、差し色はオレンジ1色。緑は全面廃止。",
+    colors: [["背景","#F5F5F5"],["カード","#FFFFFF"],["薄い面","#EEEEEE"],["文字 · 主","#111111"],["文字 · 副","#737373"],["境界線","#E5E5E5"],["境界線 · 強","#D4D4D4"],["差し色","#EA580C"],["差し色 · 淡","#FFF1E6"],["差し色 · ホバー","#C2410C"],["警告","#DC2626"]]
+  },
+  {
+    id: "asset-mono-dark", created: "2026-11-12", name: "アセット・モノクロ（ダーク）",
+    note: "資産管理アプリ用ダーク版（2026-11-12）。土台は無彩色グレーのみ、差し色は明るいオレンジ。",
+    colors: [["背景","#111111"],["カード","#1A1A1A"],["薄い面","#262626"],["文字 · 主","#FAFAFA"],["文字 · 副","#A3A3A3"],["境界線","#2E2E2E"],["差し色","#FB923C"],["警告","#DC2626"]]
   }
 ];
 
@@ -205,7 +219,7 @@ function renderList() {
     const btn = document.createElement('button');
     btn.className = 'palette-card';
     btn.innerHTML = '<div class="strip">' + p.colors.map(c => `<span style="background:${c[1]}"></span>`).join('') + '</div>' +
-      `<div class="meta"><div><div class="name">${p.name}</div><div class="sub">${p.note}</div></div><span class="badge">${p.colors.length} COLORS</span></div>`;
+      `<div class="meta"><div><div class="name">${p.name}</div><div class="sub">${p.note}</div><div class="date">CREATED ${p.created || ""}</div></div><span class="badge">${p.colors.length} COLORS</span></div>`;
     btn.onclick = () => showPalette(i);
     listEl.appendChild(btn);
   });
@@ -231,7 +245,7 @@ function showPalette(i) {
   current = i;
   const p = PALETTES[i];
   document.getElementById('view-title').textContent = p.name;
-  document.getElementById('view-note').textContent = p.note;
+  document.getElementById('view-note').textContent = p.note + (p.created ? '（作成： ' + p.created + '）' : '');
   renderGrid();
   listEl.style.display = 'none'; heroEl.style.display = 'none'; viewEl.style.display = 'block';
   window.scrollTo(0, 0);
