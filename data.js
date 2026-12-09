@@ -17,7 +17,7 @@
    ============================================================ */
 window.PALETTES = [
   {
-    id: "final-mix-light",
+    id: "final-mix-light", featured: true,
     name: "コペンハーゲン・ペトロール（ライト）",
     created: "2026-11-12",
     kind: "theme",
