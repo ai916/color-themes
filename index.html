@@ -83,6 +83,39 @@
   #toast .sub { font-family: "IBM Plex Mono", monospace; text-align: center; font-size: clamp(15px, 3vw, 20px); margin-top: 8px; font-weight: 600; opacity: .85; font-variant-numeric: tabular-nums; }
   @keyframes pop { from { transform: scale(.82); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 
+
+  /* ---------- filters & groups ---------- */
+  #filters { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0 4px; }
+  .chip { border: 1px solid var(--line); background: var(--surface); color: var(--ink-sub); font-size: 13px; font-weight: 700; padding: 8px 15px; border-radius: 999px; cursor: pointer; transition: all .15s ease; font-variant-numeric: tabular-nums; }
+  .chip:hover { color: var(--ink); transform: translateY(-1px); }
+  .chip.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .chip .n { opacity: .6; font-family: "IBM Plex Mono", monospace; font-size: 11.5px; margin-left: 5px; }
+  .group-head { display: flex; align-items: baseline; gap: 12px; margin: 34px 0 2px; }
+  .group-head .gm { font-family: "Space Grotesk", "IBM Plex Sans JP", sans-serif; font-size: 21px; font-weight: 700; letter-spacing: .05em; }
+  .group-head .gc { color: var(--ink-sub); font-size: 12.5px; font-family: "IBM Plex Mono", monospace; }
+  .group-head .gline { flex: 1; height: 1px; background: var(--line); align-self: center; }
+  .hero .stats { margin-top: 20px; display: flex; gap: 22px; flex-wrap: wrap; }
+  .hero .stats .st .num { font-family: "Space Grotesk", sans-serif; font-size: 26px; font-weight: 700; }
+  .hero .stats .st .lbl { color: var(--ink-sub); font-size: 11.5px; letter-spacing: .12em; font-weight: 700; }
+  .empty { color: var(--ink-sub); padding: 34px 0; font-size: 14.5px; }
+
+  /* ---------- mobile ---------- */
+  @media (max-width: 680px) {
+    .bar { padding: 11px 16px; }
+    .logo { font-size: 16.5px; }
+    .seg button { padding: 5px 9px; font-size: 11.5px; }
+    .icon-btn { width: 33px; height: 33px; }
+    .hero { padding: 34px 18px 4px; }
+    main { padding: 18px 16px 48px; }
+    .palette-card { border-radius: 15px; margin: 16px 0; }
+    .palette-card .strip { height: 64px; }
+    .palette-card .meta { padding: 13px 15px; }
+    .palette-card .meta .name { font-size: 16px; }
+    .cell { height: 118px; padding: 11px 12px; }
+    .exports { width: 100%; }
+    .exp-btn { flex: 1; text-align: center; padding: 10px 6px; font-size: 12.5px; }
+    footer .in { padding: 18px 16px 28px; }
+  }
   footer { border-top: 1px solid var(--line); }
   footer .in { max-width: 1120px; margin: 0 auto; padding: 22px 24px 34px; color: var(--ink-sub); font-size: 12.5px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 </style>
@@ -105,9 +138,11 @@
 <div class="hero" id="hero">
   <h1>色は、<span class="grad">テーマ</span>で持つ。<br>お気に入りまるごと、ここに。</h1>
   <p>最終ミックス案、ミューテッド・ノルディックほか — カラーテーマの保管庫。クリックでコピー、CSS・JSONへの書き出しも全部無料。</p>
+  <div class="stats" id="stats"></div>
 </div>
 
 <main>
+  <div id="filters"></div>
   <div id="list"></div>
 
   <div id="view">
@@ -183,15 +218,56 @@ function formatVal(hex) {
 let current = -1;
 const listEl = document.getElementById('list'), viewEl = document.getElementById('view'), heroEl = document.getElementById('hero');
 
+let monthFilter = 'all';
+function monthLabel(ym) { const [y, m] = ym.split('-'); return y + '年' + parseInt(m, 10) + '月'; }
+function renderStats() {
+  const totalColors = PALETTES.reduce((s, p) => s + p.colors.length, 0);
+  const months = new Set(PALETTES.map(p => (p.created || '').slice(0, 7))).size;
+  document.getElementById('stats').innerHTML =
+    `<div class="st"><div class="num">${PALETTES.length}</div><div class="lbl">THEMES</div></div>` +
+    `<div class="st"><div class="num">${totalColors}</div><div class="lbl">COLORS</div></div>` +
+    `<div class="st"><div class="num">${months}</div><div class="lbl">MONTHS</div></div>`;
+}
+function renderFilters() {
+  const counts = {};
+  PALETTES.forEach(p => { const ym = (p.created || '').slice(0, 7); counts[ym] = (counts[ym] || 0) + 1; });
+  const months = Object.keys(counts).sort().reverse();
+  const el = document.getElementById('filters');
+  el.innerHTML = '';
+  const mk = (val, label, n) => {
+    const b = document.createElement('button');
+    b.className = 'chip' + (monthFilter === val ? ' on' : '');
+    b.innerHTML = label + `<span class="n">${n}</span>`;
+    b.onclick = () => { monthFilter = val; renderFilters(); renderList(); };
+    el.appendChild(b);
+  };
+  mk('all', 'ALL', PALETTES.length);
+  months.forEach(ym => mk(ym, monthLabel(ym), counts[ym]));
+}
+function cardFor(p, i) {
+  const btn = document.createElement('button');
+  btn.className = 'palette-card';
+  btn.innerHTML = '<div class="strip">' + p.colors.map(c => `<span style="background:${c.hex}"></span>`).join('') + '</div>' +
+    `<div class="meta"><div><div class="name">${p.name}</div><div class="sub">${p.note}</div><div class="date">CREATED ${p.created || ""}</div></div><span class="badge">${p.colors.length} COLORS</span></div>`;
+  btn.onclick = () => showPalette(i);
+  return btn;
+}
 function renderList() {
   listEl.innerHTML = "";
+  const groups = {};
   PALETTES.forEach((p, i) => {
-    const btn = document.createElement('button');
-    btn.className = 'palette-card';
-    btn.innerHTML = '<div class="strip">' + p.colors.map(c => `<span style="background:${c.hex}"></span>`).join('') + '</div>' +
-      `<div class="meta"><div><div class="name">${p.name}</div><div class="sub">${p.note}</div><div class="date">CREATED ${p.created || ""}</div></div><span class="badge">${p.colors.length} COLORS</span></div>`;
-    btn.onclick = () => showPalette(i);
-    listEl.appendChild(btn);
+    const ym = (p.created || '').slice(0, 7);
+    if (monthFilter !== 'all' && ym !== monthFilter) return;
+    (groups[ym] = groups[ym] || []).push([p, i]);
+  });
+  const months = Object.keys(groups).sort().reverse();
+  if (!months.length) { listEl.innerHTML = '<div class="empty">この月のテーマはまだありません。</div>'; return; }
+  months.forEach(ym => {
+    const head = document.createElement('div');
+    head.className = 'group-head';
+    head.innerHTML = `<span class="gm">${monthLabel(ym)}</span><span class="gline"></span><span class="gc">${groups[ym].length} THEMES</span>`;
+    listEl.appendChild(head);
+    groups[ym].forEach(([p, i]) => listEl.appendChild(cardFor(p, i)));
   });
 }
 function lum(hex) { const [r,g,b] = hexToRgb(hex).map(v => v/255); return 0.2126*r + 0.7152*g + 0.0722*b; }
@@ -269,6 +345,8 @@ function flashMsg(msg) {
   toastTimer = setTimeout(() => { toast.style.display = 'none'; }, 950);
 }
 
+renderStats();
+renderFilters();
 renderList();
 </script>
 </body>
