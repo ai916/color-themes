@@ -103,8 +103,8 @@
 </header>
 
 <div class="hero" id="hero">
-  <h1>色は、<span class="grad">16色</span>で持つ。<br>テーマまるごと、ここに。</h1>
-  <p>ミューテッド・ノルディック、Base16、アセット・モノクロ — 6つのカラーテーマ集。クリックでコピー、CSS・JSONへの書き出しも全部無料。色数は妥協しない。</p>
+  <h1>色は、<span class="grad">テーマ</span>で持つ。<br>お気に入りまるごと、ここに。</h1>
+  <p>最終ミックス案、ミューテッド・ノルディック、Base16ほか — カラーテーマの保管庫。クリックでコピー、CSS・JSONへの書き出しも全部無料。</p>
 </div>
 
 <main>
@@ -136,6 +136,7 @@
   </div>
 </footer>
 
+<script src="data.js"></script>
 <script>
 const ROLES = {
   base00: "背景", base01: "背景 · 明", base02: "選択範囲", base03: "コメント",
@@ -143,38 +144,7 @@ const ROLES = {
   base08: "赤", base09: "橙", base0A: "黄", base0B: "緑",
   base0C: "シアン", base0D: "青", base0E: "紫", base0F: "茶"
 };
-const PALETTES = [
-  {
-    id: "muted-nordic-light", created: "2026-12-09", name: "ミューテッド・ノルディック（ライト）",
-    note: "彩度を抑えた北欧風のくすみカラー。セージグリーン、ダスティブルー、グレージュ、ソフトテラコッタ、ウォームグレー。Base16構造の16色。",
-    colors: [["base00","#F4F1EC"],["base01","#EAE5DC"],["base02","#DDD5C8"],["base03","#B4AA9C"],["base04","#8A8175"],["base05","#4A443C"],["base06","#38332C"],["base07","#26221C"],["base08","#C0786B"],["base09","#D29A6B"],["base0A","#D9BC7A"],["base0B","#9CAF88"],["base0C","#7FA8A0"],["base0D","#7C99B4"],["base0E","#A98CA6"],["base0F","#B08D6E"]]
-  },
-  {
-    id: "muted-nordic-dark", created: "2026-12-09", name: "ミューテッド・ノルディック（ダーク）",
-    note: "彩度を抑えた北欧風のくすみカラー（ダーク）。ウォームチャコールを基調に、くすんだアクセントを配した16色。",
-    colors: [["base00","#232120"],["base01","#2C2A28"],["base02","#3A3735"],["base03","#6B655E"],["base04","#9C958C"],["base05","#D8D2C8"],["base06","#E8E3DA"],["base07","#F5F1EA"],["base08","#C9836F"],["base09","#D2A173"],["base0A","#D9C184"],["base0B","#A3B892"],["base0C","#84ABA2"],["base0D","#87A3BC"],["base0E","#B094AE"],["base0F","#BFA07E"]]
-  },
-  {
-    id: "base16-light", created: "2026-12-09", name: "Base16（ライト）",
-    note: "Base16 Default Light — Scheme by Chris Kempson.",
-    colors: [["base00","#F8F8F8"],["base01","#E8E8E8"],["base02","#D8D8D8"],["base03","#B8B8B8"],["base04","#585858"],["base05","#383838"],["base06","#282828"],["base07","#181818"],["base08","#AB4642"],["base09","#DC9656"],["base0A","#F7CA88"],["base0B","#A1B56C"],["base0C","#86C1B9"],["base0D","#7CAFC2"],["base0E","#BA8BAF"],["base0F","#A16946"]]
-  },
-  {
-    id: "base16-dark", created: "2026-12-09", name: "Base16（ダーク）",
-    note: "Base16 Default Dark — Scheme by Chris Kempson.",
-    colors: [["base00","#181818"],["base01","#282828"],["base02","#383838"],["base03","#585858"],["base04","#B8B8B8"],["base05","#D8D8D8"],["base06","#E8E8E8"],["base07","#F8F8F8"],["base08","#AB4642"],["base09","#DC9656"],["base0A","#F7CA88"],["base0B","#A1B56C"],["base0C","#86C1B9"],["base0D","#7CAFC2"],["base0E","#BA8BAF"],["base0F","#A16946"]]
-  },
-  {
-    id: "asset-mono-light", created: "2026-11-12", name: "アセット・モノクロ（ライト）",
-    note: "資産管理アプリ用（2026-11-12）。黒・白・グレーを基調に、差し色はオレンジ1色。緑は全面廃止。",
-    colors: [["背景","#F5F5F5"],["カード","#FFFFFF"],["薄い面","#EEEEEE"],["文字 · 主","#111111"],["文字 · 副","#737373"],["境界線","#E5E5E5"],["境界線 · 強","#D4D4D4"],["差し色","#EA580C"],["差し色 · 淡","#FFF1E6"],["差し色 · ホバー","#C2410C"],["警告","#DC2626"]]
-  },
-  {
-    id: "asset-mono-dark", created: "2026-11-12", name: "アセット・モノクロ（ダーク）",
-    note: "資産管理アプリ用ダーク版（2026-11-12）。土台は無彩色グレーのみ、差し色は明るいオレンジ。",
-    colors: [["背景","#111111"],["カード","#1A1A1A"],["薄い面","#262626"],["文字 · 主","#FAFAFA"],["文字 · 副","#A3A3A3"],["境界線","#2E2E2E"],["差し色","#FB923C"],["警告","#DC2626"]]
-  }
-];
+const PALETTES = window.PALETTES;
 
 /* ---------- theme (light / dark) ---------- */
 const root = document.documentElement;
@@ -218,7 +188,7 @@ function renderList() {
   PALETTES.forEach((p, i) => {
     const btn = document.createElement('button');
     btn.className = 'palette-card';
-    btn.innerHTML = '<div class="strip">' + p.colors.map(c => `<span style="background:${c[1]}"></span>`).join('') + '</div>' +
+    btn.innerHTML = '<div class="strip">' + p.colors.map(c => `<span style="background:${c.hex}"></span>`).join('') + '</div>' +
       `<div class="meta"><div><div class="name">${p.name}</div><div class="sub">${p.note}</div><div class="date">CREATED ${p.created || ""}</div></div><span class="badge">${p.colors.length} COLORS</span></div>`;
     btn.onclick = () => showPalette(i);
     listEl.appendChild(btn);
@@ -231,7 +201,7 @@ function renderGrid() {
   const p = PALETTES[current];
   const grid = document.getElementById('grid');
   grid.innerHTML = "";
-  p.colors.forEach(([name, hex]) => {
+  p.colors.forEach((c) => { const name = c.name, hex = c.hex;
     const d = document.createElement('div');
     d.className = 'cell';
     d.style.background = hex;
@@ -276,10 +246,10 @@ async function copyText(text, bgHex) {
 toast.onclick = () => { toast.style.display = 'none'; };
 
 /* ---------- exports (all free) ---------- */
-function paletteObj() { const p = PALETTES[current]; const o = {}; p.colors.forEach(([n,h]) => o[n] = h); return { name: p.name, id: p.id, colors: o }; }
+function paletteObj() { const p = PALETTES[current]; const o = {}; p.colors.forEach((c) => o[c.name] = c.hex); return { name: p.name, id: p.id, colors: o }; }
 function copyCSS() {
   const p = PALETTES[current];
-  const css = ":root {\n" + p.colors.map(([n,h]) => `  --${n}: ${h};`).join("\n") + "\n}";
+  const css = ":root {\n" + p.colors.map((c) => `  --${c.name}: ${c.hex};`).join("\n") + "\n}";
   copyText(css, null);
   flashMsg('CSS COPIED!');
 }
