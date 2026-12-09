@@ -131,8 +131,6 @@
   /* grain (tactile) */
   body::after { content: ""; position: fixed; inset: 0; z-index: 9998; pointer-events: none; opacity: .05;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E"); }
-  /* view transitions */
-  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .38s; animation-timing-function: cubic-bezier(.22,.9,.3,1); }
   /* hero scroll-driven fade */
   @supports (animation-timeline: scroll()) {
     .hero { animation: heroFade linear both; animation-timeline: scroll(root); animation-range: 0px 320px; }
@@ -176,7 +174,7 @@
   <div id="list"></div>
 
   <div id="view">
-    <button class="back" onclick="withVT(showList)">← パレット一覧へ</button>
+    <button class="back" onclick="showList()">← パレット一覧へ</button>
     <div class="view-head">
       <div>
         <h2 id="view-title"></h2>
@@ -269,7 +267,7 @@ function renderFilters() {
     const b = document.createElement('button');
     b.className = 'chip' + (monthFilter === val ? ' on' : '');
     b.innerHTML = label + `<span class="n">${n}</span>`;
-    b.onclick = () => { monthFilter = val; renderFilters(); withVT(renderList); };
+    b.onclick = () => { monthFilter = val; renderFilters(); renderList(); };
     el.appendChild(b);
   };
   mk('all', 'ALL', PALETTES.length);
@@ -280,7 +278,7 @@ function cardFor(p, i) {
   btn.className = 'palette-card' + (p.featured ? ' feature' : '');
   btn.innerHTML = '<div class="strip">' + p.colors.map(c => `<span style="background:${c.hex}"></span>`).join('') + '</div>' +
     `<div class="meta"><div><div class="name">${p.name}</div><div class="sub">${p.note}</div><div class="date">CREATED ${p.created || ""}</div></div><span class="badge">${p.colors.length} COLORS</span></div>`;
-  btn.onclick = () => withVT(() => showPalette(i));
+  btn.onclick = () => showPalette(i);
   return btn;
 }
 function renderList() {
@@ -332,10 +330,6 @@ function showList() {
   current = -1;
   viewEl.style.display = 'none'; heroEl.style.display = 'block'; listEl.style.display = 'block';
   try { history.replaceState(null, '', location.pathname); } catch (e) {}
-}
-function withVT(fn) {
-  if (document.startViewTransition) { try { document.startViewTransition(fn); return; } catch (e) {} }
-  fn();
 }
 function copyPermalink() {
   const p = PALETTES[current];
