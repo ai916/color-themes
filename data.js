@@ -120,38 +120,4 @@ window.PALETTES = [
       { name: "差し色", hex: "#FB923C" }, { name: "警告", hex: "#DC2626" }
     ]
   },
-  {
-    id: "base16-light",
-    name: "Base16（ライト）",
-    created: "2026-12-09",
-    kind: "theme",
-    note: "Base16 Default Light — Scheme by Chris Kempson.",
-    colors: [
-      { name: "base00", hex: "#F8F8F8" }, { name: "base01", hex: "#E8E8E8" },
-      { name: "base02", hex: "#D8D8D8" }, { name: "base03", hex: "#B8B8B8" },
-      { name: "base04", hex: "#585858" }, { name: "base05", hex: "#383838" },
-      { name: "base06", hex: "#282828" }, { name: "base07", hex: "#181818" },
-      { name: "base08", hex: "#AB4642" }, { name: "base09", hex: "#DC9656" },
-      { name: "base0A", hex: "#F7CA88" }, { name: "base0B", hex: "#A1B56C" },
-      { name: "base0C", hex: "#86C1B9" }, { name: "base0D", hex: "#7CAFC2" },
-      { name: "base0E", hex: "#BA8BAF" }, { name: "base0F", hex: "#A16946" }
-    ]
-  },
-  {
-    id: "base16-dark",
-    name: "Base16（ダーク）",
-    created: "2026-12-09",
-    kind: "theme",
-    note: "Base16 Default Dark — Scheme by Chris Kempson.",
-    colors: [
-      { name: "base00", hex: "#181818" }, { name: "base01", hex: "#282828" },
-      { name: "base02", hex: "#383838" }, { name: "base03", hex: "#585858" },
-      { name: "base04", hex: "#B8B8B8" }, { name: "base05", hex: "#D8D8D8" },
-      { name: "base06", hex: "#E8E8E8" }, { name: "base07", hex: "#F8F8F8" },
-      { name: "base08", hex: "#AB4642" }, { name: "base09", hex: "#DC9656" },
-      { name: "base0A", hex: "#F7CA88" }, { name: "base0B", hex: "#A1B56C" },
-      { name: "base0C", hex: "#86C1B9" }, { name: "base0D", hex: "#7CAFC2" },
-      { name: "base0E", hex: "#BA8BAF" }, { name: "base0F", hex: "#A16946" }
-    ]
-  }
 ];
