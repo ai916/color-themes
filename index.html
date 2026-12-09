@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Color Themes — 4つのカラーテーマ集</title>
+<meta name="description" content="ミューテッド・ノルディックとBase16、4つのカラーテーマ集。クリックでコピー、CSS/JSON書き出し無料。">
+<style>
+  :root {
+    --bg: #FAF8F4; --surface: #FFFFFF; --ink: #23201C; --ink-sub: #8A8175;
+    --line: #E8E2D8; --chip-shadow: rgba(74, 62, 40, .14);
+    --accent: #7C99B4;
+  }
+  html[data-theme="dark"] {
+    --bg: #161514; --surface: #211F1E; --ink: #EDE8DF; --ink-sub: #9C958C;
+    --line: #35322F; --chip-shadow: rgba(0, 0, 0, .45);
+    --accent: #87A3BC;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", -apple-system, sans-serif; background: var(--bg); color: var(--ink); transition: background .35s ease, color .35s ease; }
+  a { color: inherit; }
+
+  /* ---------- header ---------- */
+  header { position: sticky; top: 0; z-index: 5; backdrop-filter: blur(14px); background: color-mix(in srgb, var(--bg) 82%, transparent); border-bottom: 1px solid var(--line); }
+  .bar { max-width: 1120px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .logo { font-weight: 800; font-size: 19px; letter-spacing: .04em; display: flex; align-items: center; gap: 10px; cursor: pointer; }
+  .logo .dot { width: 22px; height: 22px; border-radius: 7px; background: conic-gradient(from 40deg, #C0786B, #D9BC7A, #9CAF88, #7C99B4, #A98CA6, #C0786B); box-shadow: 0 3px 10px var(--chip-shadow); }
+  .bar .tools { display: flex; align-items: center; gap: 10px; }
+  .seg { display: flex; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
+  .seg button { border: none; background: transparent; color: var(--ink-sub); font-size: 12.5px; font-weight: 700; padding: 5px 12px; border-radius: 999px; cursor: pointer; letter-spacing: .06em; }
+  .seg button.on { background: var(--ink); color: var(--bg); }
+  .icon-btn { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center; transition: transform .15s ease; }
+  .icon-btn:hover { transform: rotate(18deg) scale(1.06); }
+
+  /* ---------- hero ---------- */
+  .hero { max-width: 1120px; margin: 0 auto; padding: 56px 24px 10px; }
+  .hero h1 { font-size: clamp(34px, 6vw, 58px); line-height: 1.12; font-weight: 800; letter-spacing: .01em; }
+  .hero h1 .grad { background: linear-gradient(92deg, #C0786B, #D29A6B 22%, #B7A24E 40%, #7E9B6E 58%, #5E87A6 78%, #A98CA6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p { margin-top: 14px; color: var(--ink-sub); font-size: 15.5px; max-width: 640px; line-height: 1.7; }
+
+  main { max-width: 1120px; margin: 0 auto; padding: 26px 24px 64px; }
+
+  /* ---------- palette cards ---------- */
+  .palette-card { display: block; width: 100%; text-align: left; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: var(--surface); margin: 22px 0; cursor: pointer; padding: 0; color: var(--ink); transition: transform .18s ease, box-shadow .18s ease; }
+  .palette-card:hover { transform: translateY(-3px); box-shadow: 0 18px 40px var(--chip-shadow); }
+  .palette-card .strip { display: flex; height: 92px; }
+  .palette-card .strip span { flex: 1 1 0; transition: flex .35s cubic-bezier(.6, 0, .2, 1); position: relative; }
+  .palette-card:hover .strip span:hover { flex: 2.4 1 0; }
+  .palette-card .meta { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; gap: 12px; flex-wrap: wrap; }
+  .palette-card .meta .name { font-size: 17.5px; font-weight: 700; }
+  .palette-card .meta .sub { color: var(--ink-sub); font-size: 13px; margin-top: 3px; }
+  .badge { font-size: 11.5px; font-weight: 700; letter-spacing: .08em; color: var(--ink-sub); border: 1px solid var(--line); padding: 5px 10px; border-radius: 999px; white-space: nowrap; }
+
+  /* ---------- palette view ---------- */
+  #view { display: none; }
+  .view-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+  .back { background: none; border: none; color: var(--ink-sub); font-size: 15px; cursor: pointer; padding: 6px 0; font-weight: 600; }
+  .back:hover { color: var(--ink); }
+  #view h2 { font-size: clamp(24px, 4vw, 34px); font-weight: 800; margin-top: 4px; }
+  #view .note { color: var(--ink-sub); font-size: 13.5px; margin-top: 6px; }
+  .exports { display: flex; gap: 8px; flex-wrap: wrap; }
+  .exp-btn { border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-size: 13px; font-weight: 700; padding: 9px 14px; border-radius: 999px; cursor: pointer; transition: all .15s ease; }
+  .exp-btn:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); border-radius: 18px; overflow: hidden; box-shadow: 0 14px 34px var(--chip-shadow); }
+  @media (max-width: 680px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  .cell { height: 148px; padding: 14px 16px; display: flex; flex-direction: column; justify-content: flex-end; cursor: pointer; position: relative; overflow: hidden; transition: transform .12s ease; }
+  .cell:active { transform: scale(.985); }
+  .cell .role { font-size: 11px; font-weight: 700; letter-spacing: .14em; opacity: .68; text-transform: uppercase; }
+  .cell .cname { font-size: 15.5px; font-weight: 700; margin-top: 2px; }
+  .cell .cval { font-size: 13px; opacity: .8; font-variant-numeric: tabular-nums; margin-top: 1px; }
+  .cell .copyhint { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-weight: 800; letter-spacing: .3em; font-size: 14px; opacity: 0; transition: opacity .15s ease; background: rgba(127,127,127,.10); }
+  .cell:hover .copyhint { opacity: 1; }
+
+  /* ---------- toast ---------- */
+  #toast { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; z-index: 50; cursor: pointer; }
+  #toast .msg { font-size: clamp(38px, 9vw, 84px); font-weight: 800; letter-spacing: .1em; text-align: center; animation: pop .28s cubic-bezier(.2, 1.6, .4, 1); }
+  #toast .sub { text-align: center; font-size: clamp(15px, 3vw, 20px); margin-top: 8px; font-weight: 600; opacity: .85; font-variant-numeric: tabular-nums; }
+  @keyframes pop { from { transform: scale(.82); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+  footer { border-top: 1px solid var(--line); }
+  footer .in { max-width: 1120px; margin: 0 auto; padding: 22px 24px 34px; color: var(--ink-sub); font-size: 12.5px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="logo" onclick="showList()"><span class="dot"></span>COLOR&nbsp;THEMES</div>
+    <div class="tools">
+      <div class="seg" id="fmt-seg" title="コピー形式">
+        <button data-fmt="hex" class="on">HEX</button>
+        <button data-fmt="rgb">RGB</button>
+        <button data-fmt="hsl">HSL</button>
+      </div>
+      <button class="icon-btn" id="theme-btn" title="ライト / ダーク切替">🌙</button>
+    </div>
+  </div>
+</header>
+
+<div class="hero" id="hero">
+  <h1>色は、<span class="grad">16色</span>で持つ。<br>テーマまるごと、ここに。</h1>
+  <p>ミューテッド・ノルディックとBase16 — 4つのカラーテーマ集。クリックでコピー、CSS・JSONへの書き出しも全部無料。色数は妥協しない。</p>
+</div>
+
+<main>
+  <div id="list"></div>
+
+  <div id="view">
+    <button class="back" onclick="showList()">← パレット一覧へ</button>
+    <div class="view-head">
+      <div>
+        <h2 id="view-title"></h2>
+        <p class="note" id="view-note"></p>
+      </div>
+      <div class="exports">
+        <button class="exp-btn" onclick="copyCSS()">CSS変数をコピー</button>
+        <button class="exp-btn" onclick="copyJSON()">JSONをコピー</button>
+        <button class="exp-btn" onclick="downloadJSON()">JSONをダウンロード</button>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</main>
+
+<div id="toast"><div><div class="msg">COPIED!</div><div class="sub" id="toast-sub"></div></div></div>
+
+<footer>
+  <div class="in">
+    <span>Color Themes — personal palette collection.</span>
+    <span>Base16 schemes by Chris Kempson (MIT).</span>
+  </div>
+</footer>
+
+<script>
+const ROLES = {
+  base00: "背景", base01: "背景 · 明", base02: "選択範囲", base03: "コメント",
+  base04: "前景 · 暗", base05: "前景", base06: "前景 · 明", base07: "前景 · 最明",
+  base08: "赤", base09: "橙", base0A: "黄", base0B: "緑",
+  base0C: "シアン", base0D: "青", base0E: "紫", base0F: "茶"
+};
+const PALETTES = [
+  {
+    id: "muted-nordic-light", name: "ミューテッド・ノルディック（ライト）",
+    note: "彩度を抑えた北欧風のくすみカラー。セージグリーン、ダスティブルー、グレージュ、ソフトテラコッタ、ウォームグレー。Base16構造の16色。",
+    colors: [["base00","#F4F1EC"],["base01","#EAE5DC"],["base02","#DDD5C8"],["base03","#B4AA9C"],["base04","#8A8175"],["base05","#4A443C"],["base06","#38332C"],["base07","#26221C"],["base08","#C0786B"],["base09","#D29A6B"],["base0A","#D9BC7A"],["base0B","#9CAF88"],["base0C","#7FA8A0"],["base0D","#7C99B4"],["base0E","#A98CA6"],["base0F","#B08D6E"]]
+  },
+  {
+    id: "muted-nordic-dark", name: "ミューテッド・ノルディック（ダーク）",
+    note: "彩度を抑えた北欧風のくすみカラー（ダーク）。ウォームチャコールを基調に、くすんだアクセントを配した16色。",
+    colors: [["base00","#232120"],["base01","#2C2A28"],["base02","#3A3735"],["base03","#6B655E"],["base04","#9C958C"],["base05","#D8D2C8"],["base06","#E8E3DA"],["base07","#F5F1EA"],["base08","#C9836F"],["base09","#D2A173"],["base0A","#D9C184"],["base0B","#A3B892"],["base0C","#84ABA2"],["base0D","#87A3BC"],["base0E","#B094AE"],["base0F","#BFA07E"]]
+  },
+  {
+    id: "base16-light", name: "Base16（ライト）",
+    note: "Base16 Default Light — Scheme by Chris Kempson.",
+    colors: [["base00","#F8F8F8"],["base01","#E8E8E8"],["base02","#D8D8D8"],["base03","#B8B8B8"],["base04","#585858"],["base05","#383838"],["base06","#282828"],["base07","#181818"],["base08","#AB4642"],["base09","#DC9656"],["base0A","#F7CA88"],["base0B","#A1B56C"],["base0C","#86C1B9"],["base0D","#7CAFC2"],["base0E","#BA8BAF"],["base0F","#A16946"]]
+  },
+  {
+    id: "base16-dark", name: "Base16（ダーク）",
+    note: "Base16 Default Dark — Scheme by Chris Kempson.",
+    colors: [["base00","#181818"],["base01","#282828"],["base02","#383838"],["base03","#585858"],["base04","#B8B8B8"],["base05","#D8D8D8"],["base06","#E8E8E8"],["base07","#F8F8F8"],["base08","#AB4642"],["base09","#DC9656"],["base0A","#F7CA88"],["base0B","#A1B56C"],["base0C","#86C1B9"],["base0D","#7CAFC2"],["base0E","#BA8BAF"],["base0F","#A16946"]]
+  }
+];
+
+/* ---------- theme (light / dark) ---------- */
+const root = document.documentElement;
+const themeBtn = document.getElementById('theme-btn');
+function applyTheme(t) { root.setAttribute('data-theme', t); themeBtn.textContent = t === 'dark' ? '☀️' : '🌙'; try { localStorage.setItem('ct-theme', t); } catch(e){} }
+(function initTheme() {
+  let t = null;
+  try { t = localStorage.getItem('ct-theme'); } catch(e){}
+  if (!t) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  applyTheme(t);
+})();
+themeBtn.onclick = () => applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+
+/* ---------- copy format ---------- */
+let fmt = 'hex';
+document.getElementById('fmt-seg').addEventListener('click', e => {
+  if (e.target.tagName !== 'BUTTON') return;
+  fmt = e.target.dataset.fmt;
+  document.querySelectorAll('#fmt-seg button').forEach(b => b.classList.toggle('on', b.dataset.fmt === fmt));
+  if (current >= 0) renderGrid();
+});
+function hexToRgb(hex) { const c = hex.replace('#',''); return [parseInt(c.substr(0,2),16), parseInt(c.substr(2,2),16), parseInt(c.substr(4,2),16)]; }
+function formatVal(hex) {
+  const [r,g,b] = hexToRgb(hex);
+  if (fmt === 'rgb') return `rgb(${r}, ${g}, ${b})`;
+  if (fmt === 'hsl') {
+    const rn=r/255, gn=g/255, bn=b/255, mx=Math.max(rn,gn,bn), mn=Math.min(rn,gn,bn); let h=0, s=0; const l=(mx+mn)/2;
+    if (mx!==mn) { const d=mx-mn; s = l>0.5 ? d/(2-mx-mn) : d/(mx+mn);
+      if (mx===rn) h=((gn-bn)/d + (gn<bn?6:0)); else if (mx===gn) h=(bn-rn)/d+2; else h=(rn-gn)/d+4; h*=60; }
+    return `hsl(${Math.round(h)}, ${Math.round(s*100)}%, ${Math.round(l*100)}%)`;
+  }
+  return hex;
+}
+
+/* ---------- views ---------- */
+let current = -1;
+const listEl = document.getElementById('list'), viewEl = document.getElementById('view'), heroEl = document.getElementById('hero');
+
+function renderList() {
+  listEl.innerHTML = "";
+  PALETTES.forEach((p, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'palette-card';
+    btn.innerHTML = '<div class="strip">' + p.colors.map(c => `<span style="background:${c[1]}"></span>`).join('') + '</div>' +
+      `<div class="meta"><div><div class="name">${p.name}</div><div class="sub">${p.note}</div></div><span class="badge">${p.colors.length} COLORS</span></div>`;
+    btn.onclick = () => showPalette(i);
+    listEl.appendChild(btn);
+  });
+}
+function lum(hex) { const [r,g,b] = hexToRgb(hex).map(v => v/255); return 0.2126*r + 0.7152*g + 0.0722*b; }
+function textOn(hex) { return lum(hex) > 0.55 ? "#2E2A24" : "#F7F3EC"; }
+
+function renderGrid() {
+  const p = PALETTES[current];
+  const grid = document.getElementById('grid');
+  grid.innerHTML = "";
+  p.colors.forEach(([name, hex]) => {
+    const d = document.createElement('div');
+    d.className = 'cell';
+    d.style.background = hex;
+    d.style.color = textOn(hex);
+    d.innerHTML = `<div class="copyhint">COPY</div><div class="role">${ROLES[name] || ""}</div><div class="cname">${name}</div><div class="cval">${formatVal(hex)}</div>`;
+    d.onclick = () => copyText(formatVal(hex), hex);
+    grid.appendChild(d);
+  });
+}
+function showPalette(i) {
+  current = i;
+  const p = PALETTES[i];
+  document.getElementById('view-title').textContent = p.name;
+  document.getElementById('view-note').textContent = p.note;
+  renderGrid();
+  listEl.style.display = 'none'; heroEl.style.display = 'none'; viewEl.style.display = 'block';
+  window.scrollTo(0, 0);
+}
+function showList() {
+  current = -1;
+  viewEl.style.display = 'none'; heroEl.style.display = 'block'; listEl.style.display = 'block';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') showList(); });
+
+/* ---------- copy & toast ---------- */
+const toast = document.getElementById('toast');
+let toastTimer = null;
+async function copyText(text, bgHex) {
+  try { await navigator.clipboard.writeText(text); } catch (e) {
+    const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove();
+  }
+  if (bgHex) {
+    toast.style.background = bgHex;
+    toast.style.color = textOn(bgHex);
+    document.getElementById('toast-sub').textContent = text;
+    toast.querySelector('.msg').textContent = 'COPIED!';
+    toast.style.display = 'flex';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { toast.style.display = 'none'; }, 950);
+  }
+}
+toast.onclick = () => { toast.style.display = 'none'; };
+
+/* ---------- exports (all free) ---------- */
+function paletteObj() { const p = PALETTES[current]; const o = {}; p.colors.forEach(([n,h]) => o[n] = h); return { name: p.name, id: p.id, colors: o }; }
+function copyCSS() {
+  const p = PALETTES[current];
+  const css = ":root {\n" + p.colors.map(([n,h]) => `  --${n}: ${h};`).join("\n") + "\n}";
+  copyText(css, null);
+  flashMsg('CSS COPIED!');
+}
+function copyJSON() { copyText(JSON.stringify(paletteObj(), null, 2), null); flashMsg('JSON COPIED!'); }
+function downloadJSON() {
+  const p = PALETTES[current];
+  const blob = new Blob([JSON.stringify(paletteObj(), null, 2)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = p.id + '.json'; a.click(); URL.revokeObjectURL(a.href);
+}
+function flashMsg(msg) {
+  toast.style.background = getComputedStyle(root).getPropertyValue('--surface');
+  toast.style.color = getComputedStyle(root).getPropertyValue('--ink');
+  toast.querySelector('.msg').textContent = msg;
+  document.getElementById('toast-sub').textContent = PALETTES[current].name;
+  toast.style.display = 'flex';
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { toast.style.display = 'none'; }, 950);
+}
+
+renderList();
+</script>
+</body>
+</html>
