@@ -141,4 +141,83 @@ window.PALETTES = [
       { name: "差し色", hex: "#FB923C" }, { name: "警告", hex: "#DC2626" }
     ]
   },
+  {
+    id: "oslo-fjord-light",
+    name: "オスロ・フィヨルド（ライト）",
+    created: "2026-12-09",
+    kind: "theme",
+    note: "ペトロールをさらに深くした王道の延長。Malu考案。",
+    colors: [
+      { name: "背景", hex: "#E9EDEE" }, { name: "カード面", hex: "#FBFCFB" },
+      { name: "文字 インク", hex: "#17191D" }, { name: "主役 フィヨルドティール", hex: "#2E5A5E" },
+      { name: "淡ティール", hex: "#86A8AB" }, { name: "スレート", hex: "#79828C" },
+      { name: "モスグレー", hex: "#8B9484" }, { name: "マイナス くすみブリック", hex: "#9E5648" }
+    ]
+  },
+  {
+    id: "oslo-fjord-dark",
+    name: "オスロ・フィヨルド（ダーク）",
+    created: "2026-12-09",
+    kind: "theme",
+    note: "オスロ・フィヨルドのダーク版。",
+    colors: [
+      { name: "背景", hex: "#131A1B" }, { name: "カード面", hex: "#1C2425" },
+      { name: "文字", hex: "#E9EDEE" }, { name: "主役 フィヨルドティール（明）", hex: "#4E838A" },
+      { name: "淡ティール", hex: "#86A8AB" }, { name: "スレート（明）", hex: "#98A2AC" },
+      { name: "モスグレー（明）", hex: "#A7B09C" }, { name: "マイナス くすみブリック（明）", hex: "#BE7261" }
+    ]
+  },
+  {
+    id: "reykjavik-ash-light",
+    name: "レイキャビク・アッシュ（ライト）",
+    created: "2026-12-09",
+    kind: "theme",
+    note: "火山灰のモノクロ＋氷河ブルー1色。レッドなしの最も硬派な案。Malu考案。",
+    colors: [
+      { name: "背景 アッシュグレー", hex: "#E7E7E5" }, { name: "カード面", hex: "#FAFAF8" },
+      { name: "文字 チャコール", hex: "#1D1E20" }, { name: "主役 グレイシャーブルー", hex: "#5E7E96" },
+      { name: "淡グレイシャー", hex: "#A8BCC9" }, { name: "バサルト", hex: "#6F7276" },
+      { name: "ミッドアッシュ", hex: "#C6C7C3" }, { name: "線", hex: "#D8D9D5" }
+    ]
+  },
+  {
+    id: "reykjavik-ash-dark",
+    name: "レイキャビク・アッシュ（ダーク）",
+    created: "2026-12-09",
+    kind: "theme",
+    note: "レイキャビク・アッシュのダーク版。",
+    colors: [
+      { name: "背景 アッシュブラック", hex: "#161716" }, { name: "カード面", hex: "#1F2020" },
+      { name: "文字", hex: "#E7E7E5" }, { name: "主役 グレイシャーブルー（明）", hex: "#84A3BC" },
+      { name: "淡グレイシャー", hex: "#A8BCC9" }, { name: "バサルト（明）", hex: "#9A9DA0" },
+      { name: "ミッドアッシュ", hex: "#6E706D" }, { name: "線", hex: "#333433" }
+    ]
+  },
+  {
+    id: "stockholm-haze-light",
+    name: "ストックホルム・ヘイズ（ライト）",
+    created: "2026-12-09",
+    kind: "theme",
+    note: "少しだけ温かみ側。オーカーをプラスに使う案。Malu考案。",
+    colors: [
+      { name: "背景 ヘイズグレー", hex: "#ECEAE6" }, { name: "カード面 オフホワイト", hex: "#FAF8F4" },
+      { name: "文字 ソフトブラック", hex: "#201F1D" }, { name: "主役 スチールブルー", hex: "#4E6873" },
+      { name: "セージ", hex: "#97A48D" }, { name: "サンド", hex: "#C9C0AF" },
+      { name: "プラス くすみオーカー", hex: "#B08D57" }, { name: "マイナス くすみローズ", hex: "#A06A63" }
+    ]
+  },
+  {
+    id: "stockholm-haze-dark",
+    name: "ストックホルム・ヘイズ（ダーク）",
+    created: "2026-12-09",
+    kind: "theme",
+    note: "ストックホルム・ヘイズのダーク版。",
+    colors: [
+      { name: "背景", hex: "#1B1A17" }, { name: "カード面", hex: "#24231F" },
+      { name: "文字", hex: "#ECEAE6" }, { name: "主役 スチールブルー（明）", hex: "#7E97A3" },
+      { name: "セージ（明）", hex: "#AEBBA2" }, { name: "サンド", hex: "#C9C0AF" },
+      { name: "プラス くすみオーカー（明）", hex: "#C6A26E" }, { name: "マイナス くすみローズ（明）", hex: "#B9847C" }
+    ]
+  }
 ];
+
