@@ -328,7 +328,7 @@ function showPalette(i) {
 }
 function showList() {
   current = -1;
-  viewEl.style.display = 'none'; heroEl.style.display = 'block'; listEl.style.display = 'block';
+  viewEl.style.display = 'none'; heroEl.style.display = 'block'; listEl.style.display = '';
   try { history.replaceState(null, '', location.pathname); } catch (e) {}
 }
 function copyPermalink() {
