@@ -154,6 +154,7 @@
         <p class="note" id="view-note"></p>
       </div>
       <div class="exports">
+        <button class="exp-btn" onclick="copyPermalink()">パーマリンクをコピー</button>
         <button class="exp-btn" onclick="copyCSS()">CSS変数をコピー</button>
         <button class="exp-btn" onclick="copyJSON()">JSONをコピー</button>
         <button class="exp-btn" onclick="downloadJSON()">JSONをダウンロード</button>
@@ -296,11 +297,28 @@ function showPalette(i) {
   renderGrid();
   listEl.style.display = 'none'; heroEl.style.display = 'none'; viewEl.style.display = 'block';
   window.scrollTo(0, 0);
+  try { history.replaceState(null, '', '#' + p.id); } catch (e) {}
 }
 function showList() {
   current = -1;
   viewEl.style.display = 'none'; heroEl.style.display = 'block'; listEl.style.display = 'block';
+  try { history.replaceState(null, '', location.pathname); } catch (e) {}
 }
+function copyPermalink() {
+  const p = PALETTES[current];
+  copyText(location.origin + location.pathname + '#' + p.id, null);
+  flashMsg('LINK COPIED!');
+}
+/* ---------- permalink routing (#palette-id) ---------- */
+function routeFromHash() {
+  const id = (location.hash || '').replace('#', '');
+  if (!id) return false;
+  const i = PALETTES.findIndex(p => p.id === id);
+  if (i < 0) return false;
+  showPalette(i);
+  return true;
+}
+window.addEventListener('hashchange', () => { if (!routeFromHash()) showList(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') showList(); });
 
 /* ---------- copy & toast ---------- */
@@ -349,6 +367,7 @@ function flashMsg(msg) {
 renderStats();
 renderFilters();
 renderList();
+routeFromHash();
 </script>
 </body>
 </html>
